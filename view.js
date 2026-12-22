@@ -2,7 +2,7 @@
 // each lit from a different point inside the flame, averaged. That gives focus, soft shadows and clean edges.
 function makeView(g,o={}){
   const S=makeScene(g),DOM=o.dom||[9,11.25],F=makeFire(g,o.fw||320,o.fh||400,DOM[0],DOM[1]);const txt=document.createElement('canvas'),tx=txt.getContext('2d');txt.width=1080;txt.height=1350;const tt=g.createTexture();let tk=null;let w=0,h=0,main,acc,bl=[];
-  const emis=g.fbo(48,60,'RGBA32F',false,g.NEAREST),eb=new Float32Array(48*60*4);
+  const emis=g.fbo(48,60,'RGBA16F',false,g.NEAREST),eb=new Float32Array(48*60*4);
   const pE=g.prog(FIRE_COMMON+F.glow+`uniform sampler2D S;void main(){vec3 c=vec3(0);for(int i=0;i<4;i++)for(int j=0;j<4;j++){vec2 u=v+(vec2(i,j)-1.5)/4./vec2(48,60);c+=min(fireLight(texture(S,u)).rgb,vec3(14.));}o=vec4(c/16.,1);}`);
   const pF=g.prog(`#version 300 es
 precision highp float;precision highp sampler2D;in vec2 v;out vec4 o;

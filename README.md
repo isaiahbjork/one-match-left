@@ -4,6 +4,8 @@ Five matchbooks, one night. Open one, take a match, strike it.
 
 The fire is a small fluid simulation running on your graphics card, and it is the only light in the room. The paper, the matches, the city and the sound are all made in code. There are no photos, 3D models or audio files in this repo.
 
+**[Strike one in your browser](https://isaiahbjork.github.io/one-match-left/)**
+
 ![Four moments from the film](still.jpg)
 
 ## Run it
