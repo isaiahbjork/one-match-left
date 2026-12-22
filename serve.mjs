@@ -1,0 +1,5 @@
+// a tiny static server, so there is nothing to install
+import http from 'node:http';import fs from 'node:fs';import path from 'node:path';import{fileURLToPath}from 'node:url';
+const root=path.dirname(fileURLToPath(import.meta.url)),types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.glsl':'text/plain; charset=utf-8','.woff2':'font/woff2','.jpg':'image/jpeg'};
+export const serve=(port=0)=>new Promise((ok,no)=>{const s=http.createServer((q,r)=>{const f=path.join(root,path.normalize(decodeURIComponent(q.url.split('?')[0])).replace(/[\\/]$/,'/index.html'));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream','cache-control':'no-store'});fs.createReadStream(f).pipe(r)});s.on('error',no);s.listen(port,'127.0.0.1',()=>ok(s.address().port))});
+if(process.argv[1]===fileURLToPath(import.meta.url))serve(+process.env.PORT||4748).then(p=>console.log(`open http://localhost:${p}`));

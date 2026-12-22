@@ -1,0 +1,13 @@
+{
+  "name": "one-match-left",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node serve.mjs",
+    "export": "node render.mjs film.mp4"
+  },
+  "optionalDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}
