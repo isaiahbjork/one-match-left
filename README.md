@@ -54,6 +54,6 @@ npm run export
 
 ## Credits
 
-Made by [Isaiah Bjork](https://x.com/isaiah_bjork), after a post of vintage New York matchbooks by [lusso](https://x.com/luusssso/status/2134786171452395837). The covers here are new designs, and the places and phone numbers are made up.
+Inspired by a post of vintage New York matchbooks by [lusso](https://x.com/luusssso/status/2134786171452395837). The covers here are new designs, and the places and phone numbers are made up.
 
 The code is MIT, so use it however you like. The typefaces are Yellowtail (Apache 2.0) and Josefin Sans, Playfair Display, Playball, Marcellus SC and Reenie Beanie (SIL Open Font License). Their licences are in `fonts/`.
